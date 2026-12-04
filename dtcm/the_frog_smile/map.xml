@@ -1,6 +1,6 @@
 <map proto="1.5.0">
 <name>The Frog Smile</name>
-<version>1.1.1</version>
+<version>1.1.2</version>
 <objective>Destroy both of the enemy team's monuments</objective>
 <created>2014-04-13</created>
 <constants>
@@ -26,10 +26,11 @@
 <spawns>
     <spawn team="red" region="red-spawn" yaw="90" kit="spawn"/>
     <spawn team="blue" region="blue-spawn" yaw="-90" kit="spawn"/>
-    <default region="obs-spawn" yaw="-189"/>
+    <default region="obs-spawn" yaw="-180"/>
 </spawns>
 <kits>
     <kit id="spawn">
+        <clear/>
         <item slot="0" material="stone sword" unbreakable="true"/>
         <item slot="1" material="bow" unbreakable="true">
             <enchantment>infinity</enchantment>
@@ -65,8 +66,8 @@
 </kill-rewards>
 <regions>
     <cuboid id="obs-spawn" min="-1528,98,-560" max="-1524,98,-559"/>
-    <cylinder id="red-spawn" base="-1393,6,-667" height="1" radius="2"/>
-    <cylinder id="blue-spawn" base="-1661,6,-667" height="1" radius="2"/>
+    <cylinder id="red-spawn" base="-1392.5,6,-666.5" height="1" radius="1.5"/>
+    <cylinder id="blue-spawn" base="-1660.5,6,-666.5" height="1" radius="1.5"/>
     <union id="spawn-protection">
         <circle id="red-spawn-protection" center="-1392,-666" radius="8"/>
         <circle id="blue-spawn-protection" center="-1660,-666" radius="8"/>
@@ -102,11 +103,15 @@
     <item>leather chestplate</item>
     <item>chainmail leggings</item>
     <item>leather boots</item>
-    <item>wood</item>
-    <item>glass</item>
-    <item>ladder</item>
     <item>arrow</item>
     <item>seeds</item>
+    <item>obsidian</item>
 </itemremove>
+<itemkeep>
+    <item>wood</item>
+    <item>stained glass</item>
+    <item>ladder</item>
+    <item>golden apple</item>
+</itemkeep>
 <maxbuildheight>25</maxbuildheight>
 </map>
