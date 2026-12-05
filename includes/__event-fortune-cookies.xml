@@ -1,0 +1,171 @@
+<!--
+A helper include for the Fortune Cookies event first ran on 2026-12-05.
+Created by TTtie, version 1.0.0
+Gives a fortune cookie that grants a random potion effect when consumed to a player every 2 kills.
+-->
+<map>
+    <variables>
+        <variable id="fortune_cookies__rnd" scope="match" />
+    </variables>
+    <consumables>
+        <consumable id="fortune_cookies:consumables/cookie" on="right click">
+            <action>
+                <action id="fortune_cookies__rnd := floor(random() * 20)" />
+                <!--
+                    we can't use inline filters here as some maps are using named filters (proto <1.4)
+                    while <filter> is parsed as a property in actions, method parsers parsing the action
+                    afterwards will shoot it down.
+                    hence, we need to use a filtered kit instead
+                -->
+                <kit>
+                    <filter><variable var="fortune_cookies__rnd">0</variable></filter>
+                    <effect duration="60">speed</effect>
+                    <action>
+                        <message text="`b`oThe cookie made you feel a slight breeze of wind..." />
+                    </action>
+                </kit>
+                <kit>
+                    <filter><variable var="fortune_cookies__rnd">1</variable></filter>
+                    <effect duration="10">poison</effect>
+                    <action>
+                        <message text="`a`oThe cookie made you feel sick..." />
+                    </action>
+                </kit>
+                <kit>
+                    <filter><variable var="fortune_cookies__rnd">2</variable></filter>
+                    <effect duration="30" amplifier="2">speed</effect>
+                    <action>
+                        <message text="`b`oThe cookie made you feel a gust of wind in your back..." />
+                    </action>
+                </kit>
+                <kit>
+                    <filter><variable var="fortune_cookies__rnd">3</variable></filter>
+                    <effect duration="10" amplifier="3">speed</effect>
+                    <action>
+                        <message text="`b`oThe cookie made you running in the 90s..." />
+                    </action>
+                </kit>
+                <kit>
+                    <filter><variable var="fortune_cookies__rnd">4</variable></filter>
+                    <effect duration="20">regeneration</effect>
+                    <action>
+                        <message text="`d`oThe cookie healed your body..." />
+                    </action>
+                </kit>
+                <kit>
+                    <filter><variable var="fortune_cookies__rnd">5</variable></filter>
+                    <effect duration="3" amplifier="2">poison</effect>
+                    <action>
+                        <message text="`a`oYou ate a chunk of metal along with your cookie..." />
+                    </action>
+                </kit>
+                <kit>
+                    <filter><variable var="fortune_cookies__rnd">6</variable></filter>
+                    <effect duration="5" amplifier="2">regeneration</effect>
+                    <action>
+                        <message text="`d`oThe cookie healed your bruises..." />
+                    </action>
+                </kit>
+                <kit>
+                    <filter><variable var="fortune_cookies__rnd">7</variable></filter>
+                    <effect duration="30">strength</effect>
+                    <action>
+                        <message text="`c`oThe cookie made you feel strong..." />
+                    </action>
+                </kit>
+                <kit>
+                    <filter><variable var="fortune_cookies__rnd">8</variable></filter>
+                    <effect duration="10" amplifier="2">strength</effect>
+                    <action>
+                        <message text="`c`oThe cookie made you crave blood..." />
+                    </action>
+                </kit>
+                <kit>
+                    <filter><variable var="fortune_cookies__rnd">9</variable></filter>
+                    <effect duration="15">mining fatigue</effect>
+                    <action>
+                        <message text="`7`oThe cookie made you tired..." />
+                    </action>
+                </kit>
+                <kit>
+                    <filter><variable var="fortune_cookies__rnd">10</variable></filter>
+                    <effect duration="5" amplifier="3">strength</effect>
+                    <action>
+                        <message text="`c`oThe cookie turned you into a berserker..." />
+                    </action>
+                </kit>
+                <kit>
+                    <filter><variable var="fortune_cookies__rnd">11</variable></filter>
+                    <effect duration="10">resistance</effect>
+                    <action>
+                        <message text="`6`oThe cookie gave you a protective aura..." />
+                    </action>
+                </kit>
+                <kit>
+                    <filter><variable var="fortune_cookies__rnd">12</variable></filter>
+                    <effect duration="5" amplifier="2">resistance</effect>
+                    <action>
+                        <message text="`6`oThe cookie gave you a shield..." />
+                    </action>
+                </kit>
+                <kit>
+                    <filter><variable var="fortune_cookies__rnd">13</variable></filter>
+                    <effect duration="3">blindness</effect>
+                    <action>
+                        <message text="`9`oThe cookie made you cry..." />
+                    </action>
+                </kit>
+                <kit>
+                    <filter><variable var="fortune_cookies__rnd">14</variable></filter>
+                    <effect duration="30" amplifier="2">jump boost</effect>
+                    <action>
+                        <message text="`e`oThe cookie made your legs spring..." />
+                    </action>
+                </kit>
+                <kit>
+                    <filter><variable var="fortune_cookies__rnd">15</variable></filter>
+                    <effect duration="10" amplifier="3">jump boost</effect>
+                    <action>
+                        <message text="`e`oThe cookie made your legs spring to the skies..." />
+                    </action>
+                </kit>
+                <kit>
+                    <filter><variable var="fortune_cookies__rnd">16</variable></filter>
+                    <effect duration="60">haste</effect>
+                    <action>
+                        <message text="`6`oThe cookie made your hands swing..." />
+                    </action>
+                </kit>
+                <kit>
+                    <filter><variable var="fortune_cookies__rnd">17</variable></filter>
+                    <effect duration="10">slowness</effect>
+                    <action>
+                        <message text="`7`oThe cookie dragged you down..." />
+                    </action>
+                </kit>
+                <kit>
+                    <filter><variable var="fortune_cookies__rnd">18</variable></filter>
+                    <effect duration="30" amplifier="2">haste</effect>
+                    <action>
+                        <message text="`6`oThe cookie made your hands swing aggressively..." />
+                    </action>
+                </kit>
+                <kit>
+                    <filter><variable var="fortune_cookies__rnd">19</variable></filter>
+                    <effect duration="5">weakness</effect>
+                    <action>
+                        <message text="`4`oThe cookie made you weak..." />
+                    </action>
+                </kit>
+            </action>
+        </consumable>
+    </consumables>
+    <kill-rewards>
+        <kill-reward>
+            <filter>
+                <kill-streak count="2" repeat="true" />
+            </filter>
+            <item material="cookie" consumable="fortune_cookies:consumables/cookie" name="`6`lFortune Cookie" lore="`7Feeling lucky? Try and eat me!" />
+        </kill-reward>
+    </kill-rewards>
+</map>
