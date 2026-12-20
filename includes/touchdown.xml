@@ -1,7 +1,7 @@
 <map>
 <!-- Touchdown gamemode include file -->
 <!-- XML by mameBT, zzuf, arcadeboss, MewTwoKing, Furrie, TommyHillfigger, KuNet & honeyfuggle -->
-<!-- Version 2026.10.25-1 -->
+<!-- Version 2026.12.20-1 -->
 <game>Touchdown</game>
 <objective>Capture the flag at the end zone on the enemies' side!</objective>
 <constants fallback="true">
@@ -161,6 +161,7 @@
 </teams>
 <kits>
     <kit id="heal-instant">
+        <health>20</health>
         <effect duration="0.3s">instant health</effect>
     </kit>
     <kit id="heal-gapple" force="true">
@@ -565,7 +566,7 @@
     </action>
     <action id="carrier-died-event" scope="player" filter="died-carrying">
         <set var="player_state" value="${initial}"/>
-        <action filter="not-carried">
+        <action filter="all(can_score=1,not-carried)">
             <set var="game_state" value="${death}"/>
             <switch-scope inner="match">
                 <message text=" `e`l»`a The Flag carrier died!" actionbar="`aFlag carrier died!"/>
@@ -653,7 +654,7 @@
             <set var="last_damage_type" value="0"/>
         </action>
     </action>
-    <action id="flag-steal-event" scope="player" filter="game_state=${carry}">
+    <action id="flag-steal-event" scope="player" filter="all(can_score=1,game_state=${carry})">
         <set var="player_state" value="${carry}"/>
         <set var="game_state" value="${carry}"/>
         <action id="apply-heal"/>
@@ -684,7 +685,7 @@
             <set var="player_state" value="${initial}"/>
         </action>
     </action>
-    <action id="apply-heal" scope="player" filter="not(flag_carrier=1)">
+    <action id="apply-heal" scope="player" filter="all(not(flag_carrier=1),not(void-plane))">
         <action filter="instaheal=0">
             <kit id="heal-gapple"/>
         </action>
@@ -1103,6 +1104,9 @@
             <all>
                 <not>
                     <filter id="snowball-damage"/>
+                </not>
+                <not>
+                    <cause>void</cause>
                 </not>
                 <filter id="ally-damage"/>
             </all>
