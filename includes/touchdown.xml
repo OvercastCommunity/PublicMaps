@@ -1,7 +1,7 @@
 <map>
 <!-- Touchdown gamemode include file -->
 <!-- XML by mameBT, zzuf, arcadeboss, MewTwoKing, Furrie, TommyHillfigger, KuNet & honeyfuggle -->
-<!-- Version 2026.12.20-1 -->
+<!-- Version 2026.12.21-1 -->
 <game>Touchdown</game>
 <objective>Capture the flag at the end zone on the enemies' side!</objective>
 <constants fallback="true">
@@ -566,14 +566,14 @@
     </action>
     <action id="carrier-died-event" scope="player" filter="died-carrying">
         <set var="player_state" value="${initial}"/>
-        <action filter="all(can_score=1,not-carried)">
+        <action filter="all(can_score=1,not-carried,flag_carrier=1)">
             <set var="game_state" value="${death}"/>
+            <set var="flag_carrier" value="0"/>
             <switch-scope inner="match">
+                <set var="passed_once" value="0"/>
                 <message text=" `e`l»`a The Flag carrier died!" actionbar="`aFlag carrier died!"/>
             </switch-scope>
         </action>
-        <set var="passed_once" value="0"/>
-        <set var="flag_carrier" value="0"/>
     </action>
     <action id="reset-flag" scope="match">
         <!-- I think this makes more sense to be called reset-arena -->
